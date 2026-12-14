@@ -1,0 +1,1327 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VELOCITY | The Future of Luxury</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #07090d;
+  --panel: #10151d;
+  --panel2: #151c26;
+  --cyan: #00e5ff;
+  --white: #f4f7fa;
+  --muted: #8b98a8;
+  --line: rgba(255,255,255,.09);
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--white);
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  opacity: .16;
+  background-image:
+    linear-gradient(rgba(0,229,255,.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,229,255,.08) 1px, transparent 1px);
+  background-size: 65px 65px;
+  mask-image: linear-gradient(to bottom, black, transparent 75%);
+}
+
+a { text-decoration: none; color: inherit; }
+button { font-family: inherit; }
+
+.orbitron { font-family: 'Orbitron', sans-serif; }
+
+.text-cyan { color: var(--cyan); }
+
+.navbar {
+  background: rgba(7,9,13,.78);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--line);
+  padding: 17px 0;
+  z-index: 1000;
+}
+
+.navbar-brand {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 800;
+  letter-spacing: 4px;
+  font-size: 23px;
+}
+
+.brand-dot { color: var(--cyan); }
+
+.nav-link {
+  color: #c1cbd6 !important;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1.4px;
+  margin: 0 12px;
+  transition: .3s;
+}
+
+.nav-link:hover { color: var(--cyan) !important; }
+
+.btn-cyan {
+  border: 1px solid var(--cyan);
+  color: var(--bg);
+  background: var(--cyan);
+  padding: 13px 23px;
+  border-radius: 2px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  transition: .3s;
+}
+
+.btn-cyan:hover {
+  background: transparent;
+  color: var(--cyan);
+  box-shadow: 0 0 25px rgba(0,229,255,.25);
+  transform: translateY(-3px);
+}
+
+.btn-outline-cyan {
+  border: 1px solid rgba(0,229,255,.55);
+  color: var(--cyan);
+  background: transparent;
+  padding: 13px 23px;
+  border-radius: 2px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  transition: .3s;
+}
+
+.btn-outline-cyan:hover {
+  background: var(--cyan);
+  color: #061016;
+}
+
+.hero {
+  min-height: 760px;
+  height: calc(100vh - 70px);
+  max-height: 950px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    linear-gradient(90deg, rgba(5,8,13,.98) 0%, rgba(5,8,13,.78) 40%, rgba(5,8,13,.08) 100%),
+    linear-gradient(0deg, var(--bg), transparent 40%),
+    url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=2000&q=90') center/cover;
+  transform: scale(1.04);
+  animation: heroZoom 12s ease-in-out infinite alternate;
+}
+
+@keyframes heroZoom {
+  from { transform: scale(1.04); }
+  to { transform: scale(1.12); }
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 650px;
+  animation: slideUp 1s ease both;
+}
+
+.eyebrow {
+  color: var(--cyan);
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.hero h1 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(45px, 7vw, 88px);
+  line-height: 1.08;
+  font-weight: 800;
+  letter-spacing: -3px;
+  margin: 24px 0;
+}
+
+.hero h1 span {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--cyan);
+}
+
+.hero p {
+  color: #b0bdca;
+  max-width: 470px;
+  line-height: 1.9;
+  font-size: 14px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 13px;
+  flex-wrap: wrap;
+  margin-top: 35px;
+}
+
+.hero-bottom {
+  position: absolute;
+  bottom: 35px;
+  left: 0;
+  right: 0;
+  z-index: 2;
+}
+
+.hero-stat {
+  border-left: 1px solid var(--cyan);
+  padding-left: 15px;
+}
+
+.hero-stat strong {
+  display: block;
+  font-family: 'Orbitron';
+  font-size: 22px;
+}
+
+.hero-stat span {
+  font-size: 9px;
+  color: var(--muted);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.scroll-indicator {
+  position: absolute;
+  right: 5%;
+  bottom: 80px;
+  writing-mode: vertical-rl;
+  color: var(--cyan);
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+.section {
+  padding: 110px 0;
+  position: relative;
+}
+
+.section-label {
+  color: var(--cyan);
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.section-title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(29px, 4vw, 48px);
+  font-weight: 700;
+  margin-top: 15px;
+  margin-bottom: 18px;
+}
+
+.section-description {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.9;
+  max-width: 580px;
+}
+
+.car-card {
+  position: relative;
+  background: linear-gradient(145deg, #151d28, #0b0f15);
+  border: 1px solid var(--line);
+  overflow: hidden;
+  transition: border-color .35s, box-shadow .35s;
+  height: 100%;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.car-card:hover {
+  border-color: rgba(0,229,255,.6);
+  box-shadow: 0 20px 60px rgba(0,0,0,.35), 0 0 25px rgba(0,229,255,.08);
+}
+
+.car-image {
+  height: 230px;
+  overflow: hidden;
+  position: relative;
+}
+
+.car-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .8s cubic-bezier(.2,.8,.2,1);
+}
+
+.car-card:hover .car-image img { transform: scale(1.1); }
+
+.car-tag {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  background: rgba(0,229,255,.12);
+  color: var(--cyan);
+  border: 1px solid rgba(0,229,255,.3);
+  padding: 7px 11px;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.wishlist {
+  position: absolute;
+  top: 13px;
+  right: 13px;
+  background: rgba(5,9,14,.75);
+  border: 1px solid var(--line);
+  color: white;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  transition: .3s;
+}
+
+.wishlist.active, .wishlist:hover {
+  color: var(--cyan);
+  border-color: var(--cyan);
+}
+
+.car-info { padding: 24px; }
+
+.car-category {
+  color: var(--cyan);
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.car-name {
+  font-family: 'Orbitron';
+  font-size: 19px;
+  margin: 10px 0 15px;
+}
+
+.car-specs {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 14px 0;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.car-specs i {
+  color: var(--cyan);
+  margin-right: 5px;
+}
+
+.car-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+}
+
+.car-price {
+  font-family: 'Orbitron';
+  font-size: 17px;
+  color: var(--white);
+}
+
+.details-btn {
+  background: transparent;
+  border: 0;
+  color: var(--cyan);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.filter-btn {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: #aeb9c5;
+  padding: 10px 17px;
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin: 4px;
+  transition: .3s;
+}
+
+.filter-btn.active, .filter-btn:hover {
+  background: var(--cyan);
+  color: #061016;
+  border-color: var(--cyan);
+}
+
+.search-box {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  color: white;
+  padding: 12px 15px;
+  outline: none;
+  width: 230px;
+  font-size: 12px;
+}
+
+.search-box:focus { border-color: var(--cyan); }
+
+.feature-section {
+  background: linear-gradient(110deg, #101720, #080b11);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.feature-box {
+  padding: 30px;
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,.015);
+  height: 100%;
+  transition: .35s;
+}
+
+.feature-box:hover {
+  border-color: var(--cyan);
+  transform: translateY(-7px);
+}
+
+.feature-icon {
+  font-size: 30px;
+  color: var(--cyan);
+  margin-bottom: 22px;
+}
+
+.feature-box h4 {
+  font-family: 'Orbitron';
+  font-size: 14px;
+  margin-bottom: 13px;
+}
+
+.feature-box p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+  margin: 0;
+}
+
+.experience {
+  min-height: 520px;
+  display: flex;
+  align-items: center;
+  background:
+    linear-gradient(90deg, rgba(5,8,13,.96), rgba(5,8,13,.35)),
+    url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1800&q=85') center/cover;
+}
+
+.experience-content { max-width: 600px; }
+
+.experience h2 {
+  font-family: 'Orbitron';
+  font-size: clamp(30px, 5vw, 56px);
+  line-height: 1.2;
+  margin: 20px 0;
+}
+
+.experience p {
+  color: #bac4cf;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.stats {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: #0c1118;
+}
+
+.stat-item { padding: 35px 10px; text-align: center; }
+
+.stat-item strong {
+  font-family: 'Orbitron';
+  font-size: 34px;
+  color: var(--cyan);
+}
+
+.stat-item span {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-top: 8px;
+  text-transform: uppercase;
+}
+
+.booking-box {
+  background: linear-gradient(145deg, #141d28, #0c1118);
+  border: 1px solid rgba(0,229,255,.25);
+  padding: 45px;
+  position: relative;
+  overflow: hidden;
+}
+
+.booking-box::after {
+  content: "V";
+  position: absolute;
+  right: 15px;
+  bottom: -90px;
+  font-family: 'Orbitron';
+  font-size: 280px;
+  color: rgba(0,229,255,.035);
+  pointer-events: none;
+}
+
+.form-control, .form-select {
+  background: #090e15;
+  border: 1px solid var(--line);
+  color: white;
+  border-radius: 0;
+  padding: 14px;
+  font-size: 12px;
+}
+
+.form-control:focus, .form-select:focus {
+  background: #090e15;
+  color: white;
+  border-color: var(--cyan);
+  box-shadow: 0 0 0 .15rem rgba(0,229,255,.1);
+}
+
+.form-control::placeholder { color: #65717f; }
+.form-select option { background: #10151d; }
+
+.footer {
+  background: #05070a;
+  border-top: 1px solid var(--line);
+  padding: 65px 0 25px;
+}
+
+.footer p, .footer a {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 2;
+}
+
+.footer a:hover { color: var(--cyan); }
+
+.footer-heading {
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.social-link {
+  width: 38px;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line);
+  color: var(--cyan);
+  margin-right: 7px;
+  transition: .3s;
+}
+
+.social-link:hover {
+  background: var(--cyan);
+  color: #061016;
+}
+
+.modal-content {
+  background: #101720;
+  color: white;
+  border: 1px solid rgba(0,229,255,.3);
+  border-radius: 0;
+}
+
+.modal-header, .modal-footer { border-color: var(--line); }
+
+.modal-car-image {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+}
+
+.toast-container { z-index: 3000; }
+
+.toast {
+  background: #111c25;
+  border: 1px solid var(--cyan);
+  color: white;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity .8s ease, transform .8s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.cursor-glow {
+  position: fixed;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: rgba(0,229,255,.045);
+  filter: blur(50px);
+  pointer-events: none;
+  z-index: -1;
+  transform: translate(-50%,-50%);
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(35px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media(max-width:767px) {
+  .hero { min-height: 690px; height: auto; padding: 120px 0 160px; }
+  .hero::before {
+    background:
+      linear-gradient(90deg, rgba(5,8,13,.95), rgba(5,8,13,.5)),
+      linear-gradient(0deg, var(--bg), transparent 50%),
+      url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=85') center/cover;
+  }
+  .hero h1 { letter-spacing: -2px; }
+  .hero-bottom { bottom: 22px; }
+  .hero-stat { margin-bottom: 15px; }
+  .scroll-indicator { display: none; }
+  .section { padding: 75px 0; }
+  .booking-box { padding: 25px; }
+  .car-image { height: 205px; }
+  .search-box { width: 100%; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="#home">VELO<span class="brand-dot">CITY.</span></a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+        <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#collection">Collection</a></li>
+        <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+        <li class="nav-item ms-lg-3 mt-3 mt-lg-0">
+          <a href="#booking" class="btn btn-cyan">Book a Visit <i class="bi bi-arrow-up-right"></i></a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="container">
+    <div class="hero-content">
+      <div class="eyebrow"><i class="bi bi-stars"></i> Beyond Ordinary Driving</div>
+      <h1>DRIVE THE <span>FUTURE.</span></h1>
+      <p>
+        Discover an extraordinary collection of machines engineered
+        for those who refuse to follow the ordinary. Precision,
+        performance and prestige — redefined.
+      </p>
+      <div class="hero-actions">
+        <a href="#collection" class="btn btn-cyan">Explore Collection <i class="bi bi-arrow-right"></i></a>
+        <a href="#experience" class="btn btn-outline-cyan">Discover VELOCITY</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-bottom">
+    <div class="container">
+      <div class="row">
+        <div class="col-4 col-md-2">
+          <div class="hero-stat">
+            <strong>40+</strong>
+            <span>Elite Models</span>
+          </div>
+        </div>
+        <div class="col-4 col-md-2">
+          <div class="hero-stat">
+            <strong>320+</strong>
+            <span>KM/H Potential</span>
+          </div>
+        </div>
+        <div class="col-4 col-md-2">
+          <div class="hero-stat">
+            <strong>24/7</strong>
+            <span>Concierge</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-indicator">SCROLL TO EXPLORE ↓</div>
+</section>
+
+<!-- COLLECTION -->
+<section class="section" id="collection">
+  <div class="container">
+    <div class="row align-items-end mb-5 reveal">
+      <div class="col-lg-7">
+        <div class="section-label">01 / The Collection</div>
+        <h2 class="section-title">MACHINES OF<br><span class="text-cyan">DISTINCTION.</span></h2>
+        <p class="section-description">
+          Every vehicle tells a story of innovation, craftsmanship and
+          uncompromising performance. Find the machine that speaks your language.
+        </p>
+      </div>
+      <div class="col-lg-5 text-lg-end mt-4 mt-lg-0">
+        <input type="search" class="search-box" id="carSearch" placeholder="Search vehicles...">
+      </div>
+    </div>
+
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 reveal">
+      <div id="filters">
+        <button class="filter-btn active" data-filter="all">All Vehicles</button>
+        <button class="filter-btn" data-filter="supercar">Supercars</button>
+        <button class="filter-btn" data-filter="luxury">Luxury</button>
+        <button class="filter-btn" data-filter="electric">Electric</button>
+      </div>
+      <span class="text-secondary small mt-3 mt-md-0" id="carCount">06 VEHICLES</span>
+    </div>
+
+    <div class="row g-4" id="carGrid">
+
+      <div class="col-md-6 col-lg-4 car-item reveal" data-category="supercar" data-name="Apex GT">
+        <div class="car-card">
+          <div class="car-image">
+            <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1000&q=85" alt="Sports car">
+            <span class="car-tag">Bestseller</span>
+            <button class="wishlist" aria-label="Add Apex GT to wishlist"><i class="bi bi-heart"></i></button>
+          </div>
+          <div class="car-info">
+            <div class="car-category">Performance / Supercar</div>
+            <h3 class="car-name">APEX GT</h3>
+            <div class="car-specs">
+              <span><i class="bi bi-speedometer2"></i> 330 KM/H</span>
+              <span><i class="bi bi-lightning-charge"></i> 640 HP</span>
+              <span><i class="bi bi-gear"></i> AWD</span>
+            </div>
+            <div class="car-bottom">
+              <div class="car-price">PKR 8.5 Cr</div>
+              <button class="details-btn" data-car="apex">View Details <i class="bi bi-arrow-up-right"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 car-item reveal" data-category="luxury" data-name="Monarch S">
+        <div class="car-card">
+          <div class="car-image">
+            <img src="https://images.unsplash.com/photo-1563720223185-11003d516935?auto=format&fit=crop&w=1000&q=85" alt="Luxury car">
+            <span class="car-tag">Executive</span>
+            <button class="wishlist" aria-label="Add Monarch S to wishlist"><i class="bi bi-heart"></i></button>
+          </div>
+          <div class="car-info">
+            <div class="car-category">Luxury / Executive</div>
+            <h3 class="car-name">MONARCH S</h3>
+            <div class="car-specs">
+              <span><i class="bi bi-speedometer2"></i> 280 KM/H</span>
+              <span><i class="bi bi-lightning-charge"></i> 520 HP</span>
+              <span><i class="bi bi-gear"></i> RWD</span>
+            </div>
+            <div class="car-bottom">
+              <div class="car-price">PKR 5.2 Cr</div>
+              <button class="details-btn" data-car="monarch">View Details <i class="bi bi-arrow-up-right"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 car-item reveal" data-category="electric" data-name="Eon X">
+        <div class="car-card">
+          <div class="car-image">
+            <img src="https://images.unsplash.com/photo-1560958089-b8a1929cea89?auto=format&fit=crop&w=1000&q=85" alt="Electric car">
+            <span class="car-tag">Next Gen</span>
+            <button class="wishlist" aria-label="Add Eon X to wishlist"><i class="bi bi-heart"></i></button>
+          </div>
+          <div class="car-info">
+            <div class="car-category">Electric / Innovation</div>
+            <h3 class="car-name">EON X</h3>
+            <div class="car-specs">
+              <span><i class="bi bi-speedometer2"></i> 250 KM/H</span>
+              <span><i class="bi bi-lightning-charge"></i> 780 HP</span>
+              <span><i class="bi bi-battery-full"></i> EV</span>
+            </div>
+            <div class="car-bottom">
+              <div class="car-price">PKR 6.8 Cr</div>
+              <button class="details-btn" data-car="eon">View Details <i class="bi bi-arrow-up-right"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 car-item reveal" data-category="supercar" data-name="Vortex R">
+        <div class="car-card">
+          <div class="car-image">
+            <img src="https://images.unsplash.com/photo-1544829099-b9a0c07fad1a?auto=format&fit=crop&w=1000&q=85" alt="Exotic sports car">
+            <span class="car-tag">Limited Edition</span>
+            <button class="wishlist" aria-label="Add Vortex R to wishlist"><i class="bi bi-heart"></i></button>
+          </div>
+          <div class="car-info">
+            <div class="car-category">Performance / Supercar</div>
+            <h3 class="car-name">VORTEX R</h3>
+            <div class="car-specs">
+              <span><i class="bi bi-speedometer2"></i> 350 KM/H</span>
+              <span><i class="bi bi-lightning-charge"></i> 820 HP</span>
+              <span><i class="bi bi-gear"></i> AWD</span>
+            </div>
+            <div class="car-bottom">
+              <div class="car-price">PKR 12 Cr</div>
+              <button class="details-btn" data-car="vortex">View Details <i class="bi bi-arrow-up-right"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 car-item reveal" data-category="luxury" data-name="Aurum LX">
+        <div class="car-card">
+          <div class="car-image">
+            <img src="https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=1000&q=85" alt="Premium luxury vehicle">
+            <span class="car-tag">Premium</span>
+            <button class="wishlist" aria-label="Add Aurum LX to wishlist"><i class="bi bi-heart"></i></button>
+          </div>
+          <div class="car-info">
+            <div class="car-category">Luxury / Grand Touring</div>
+            <h3 class="car-name">AURUM LX</h3>
+            <div class="car-specs">
+              <span><i class="bi bi-speedometer2"></i> 270 KM/H</span>
+              <span><i class="bi bi-lightning-charge"></i> 490 HP</span>
+              <span><i class="bi bi-gear"></i> AWD</span>
+            </div>
+            <div class="car-bottom">
+              <div class="car-price">PKR 7.1 Cr</div>
+              <button class="details-btn" data-car="aurum">View Details <i class="bi bi-arrow-up-right"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 car-item reveal" data-category="electric" data-name="Nova E">
+        <div class="car-card">
+          <div class="car-image">
+            <img src="https://images.unsplash.com/photo-1593941707882-a5bba14938c7?auto=format&fit=crop&w=1000&q=85" alt="Electric vehicle">
+            <span class="car-tag">Electric Future</span>
+            <button class="wishlist" aria-label="Add Nova E to wishlist"><i class="bi bi-heart"></i></button>
+          </div>
+          <div class="car-info">
+            <div class="car-category">Electric / Performance</div>
+            <h3 class="car-name">NOVA E</h3>
+            <div class="car-specs">
+              <span><i class="bi bi-speedometer2"></i> 240 KM/H</span>
+              <span><i class="bi bi-lightning-charge"></i> 600 HP</span>
+              <span><i class="bi bi-battery-full"></i> EV</span>
+            </div>
+            <div class="car-bottom">
+              <div class="car-price">PKR 4.9 Cr</div>
+              <button class="details-btn" data-car="nova">View Details <i class="bi bi-arrow-up-right"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <div id="noResults" class="text-center text-secondary py-5 d-none">No vehicles found. Try another search.</div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section feature-section" id="about">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <div class="section-label">02 / The VELOCITY Standard</div>
+      <h2 class="section-title">MORE THAN A <span class="text-cyan">SHOWROOM.</span></h2>
+      <p class="section-description mx-auto">A world built around exceptional vehicles and an exceptional ownership experience.</p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-3 reveal">
+        <div class="feature-box">
+          <div class="feature-icon"><i class="bi bi-gem"></i></div>
+          <h4>CURATED EXCELLENCE</h4>
+          <p>A carefully selected collection of remarkable machines, chosen for their character and quality.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3 reveal">
+        <div class="feature-box">
+          <div class="feature-icon"><i class="bi bi-shield-check"></i></div>
+          <h4>QUALITY ASSURANCE</h4>
+          <p>Every vehicle in our concept collection represents our commitment to confidence and care.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3 reveal">
+        <div class="feature-box">
+          <div class="feature-icon"><i class="bi bi-person-workspace"></i></div>
+          <h4>PERSONAL CONCIERGE</h4>
+          <p>A dedicated experience designed to make discovering your next vehicle effortless.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3 reveal">
+        <div class="feature-box">
+          <div class="feature-icon"><i class="bi bi-lightning-charge"></i></div>
+          <h4>FUTURE FOCUSED</h4>
+          <p>Explore innovative technology, electric performance and the next generation of mobility.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="experience" id="experience">
+  <div class="container">
+    <div class="experience-content reveal">
+      <div class="section-label">03 / The Experience</div>
+      <h2>ENGINEERED TO<br><span class="text-cyan">INSPIRE.</span></h2>
+      <p>
+        Luxury is not simply what you drive. It is how every moment feels.
+        Step into a world where precision design meets an extraordinary
+        automotive experience.
+      </p>
+      <a href="#booking" class="btn btn-cyan mt-3">Experience VELOCITY <i class="bi bi-arrow-up-right"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="container">
+    <div class="row">
+      <div class="col-6 col-lg-3 stat-item">
+        <strong class="counter" data-target="40">0</strong><span>Premium Models</span>
+      </div>
+      <div class="col-6 col-lg-3 stat-item">
+        <strong class="counter" data-target="18">0</strong><span>Global Brands</span>
+      </div>
+      <div class="col-6 col-lg-3 stat-item">
+        <strong class="counter" data-target="12">0</strong><span>Years of Vision</span>
+      </div>
+      <div class="col-6 col-lg-3 stat-item">
+        <strong class="counter" data-target="100">0</strong><span>Percent Passion</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="section" id="booking">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-5 reveal">
+        <div class="section-label">04 / Your Next Chapter</div>
+        <h2 class="section-title">MAKE YOUR<br><span class="text-cyan">MOVE.</span></h2>
+        <p class="section-description">
+          Your next extraordinary experience starts here.
+          Request a showroom visit or arrange a personal vehicle consultation.
+        </p>
+        <div class="mt-4">
+          <p class="text-secondary small"><i class="bi bi-clock text-cyan me-2"></i> By appointment</p>
+          <p class="text-secondary small"><i class="bi bi-envelope text-cyan me-2"></i> concierge@velocity.example</p>
+          <p class="text-secondary small"><i class="bi bi-geo-alt text-cyan me-2"></i> VELOCITY Concept Showroom</p>
+        </div>
+      </div>
+
+      <div class="col-lg-7 reveal">
+        <div class="booking-box">
+          <h3 class="orbitron fs-5 mb-4">REQUEST A PRIVATE VISIT</h3>
+          <form id="bookingForm" class="position-relative" style="z-index:2">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <input type="text" class="form-control" placeholder="Your Name" required>
+              </div>
+              <div class="col-md-6">
+                <input type="email" class="form-control" placeholder="Email Address" required>
+              </div>
+              <div class="col-md-6">
+                <input type="tel" class="form-control" placeholder="Phone Number" required>
+              </div>
+              <div class="col-md-6">
+                <select class="form-select" required>
+                  <option value="">Select Vehicle</option>
+                  <option>Apex GT</option>
+                  <option>Monarch S</option>
+                  <option>Eon X</option>
+                  <option>Vortex R</option>
+                  <option>Aurum LX</option>
+                  <option>Nova E</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <textarea class="form-control" rows="3" placeholder="Tell us about your preferred visit..."></textarea>
+              </div>
+              <div class="col-12">
+                <button type="submit" class="btn btn-cyan w-100">Submit Request <i class="bi bi-arrow-right"></i></button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="row g-4 pb-5">
+      <div class="col-lg-5">
+        <a class="navbar-brand" href="#home">VELO<span class="brand-dot">CITY.</span></a>
+        <p class="mt-3 pe-lg-5">
+          The future of automotive luxury. A concept showroom
+          for exceptional vehicles and extraordinary experiences.
+        </p>
+        <div class="mt-4">
+          <a class="social-link" href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+          <a class="social-link" href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+          <a class="social-link" href="#" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+          <a class="social-link" href="#" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+        </div>
+      </div>
+
+      <div class="col-6 col-lg-2">
+        <h5 class="footer-heading">Explore</h5>
+        <p><a href="#home">Home</a></p>
+        <p><a href="#collection">Collection</a></p>
+        <p><a href="#experience">Experience</a></p>
+        <p><a href="#about">About</a></p>
+      </div>
+
+      <div class="col-6 col-lg-2">
+        <h5 class="footer-heading">Services</h5>
+        <p><a href="#booking">Private Visit</a></p>
+        <p><a href="#booking">Consultation</a></p>
+        <p><a href="#booking">Enquiries</a></p>
+      </div>
+
+      <div class="col-lg-3">
+        <h5 class="footer-heading">Stay Connected</h5>
+        <p>Follow the journey into the future of luxury mobility.</p>
+        <a href="#booking" class="btn btn-outline-cyan mt-2">Contact Us</a>
+      </div>
+    </div>
+
+    <div class="border-top pt-4 d-flex flex-column flex-md-row justify-content-between gap-2">
+      <p class="mb-0">© 2026 VELOCITY. Concept website. All rights reserved.</p>
+      <p class="mb-0">DESIGNED FOR THE FUTURE <span class="text-cyan">◆</span></p>
+    </div>
+  </div>
+</footer>
+
+<!-- CAR DETAILS MODAL -->
+<div class="modal fade" id="carModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title orbitron" id="modalTitle">VEHICLE DETAILS</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <img id="modalImage" class="modal-car-image mb-4" src="" alt="Selected vehicle">
+        <div class="section-label" id="modalCategory"></div>
+        <h2 class="orbitron fs-3 my-3" id="modalName"></h2>
+        <p class="text-secondary small" id="modalDescription"></p>
+        <div class="row g-3 mt-2">
+          <div class="col-4"><div class="feature-box"><div class="text-cyan small">TOP SPEED</div><strong id="modalSpeed"></strong></div></div>
+          <div class="col-4"><div class="feature-box"><div class="text-cyan small">POWER</div><strong id="modalPower"></strong></div></div>
+          <div class="col-4"><div class="feature-box"><div class="text-cyan small">PRICE</div><strong id="modalPrice" class="small"></strong></div></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <a href="#booking" class="btn btn-cyan" data-bs-dismiss="modal">Request Consultation</a>
+        <button type="button" class="btn btn-outline-cyan" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+  <div id="siteToast" class="toast" role="status">
+    <div class="d-flex">
+      <div class="toast-body" id="toastMessage">Welcome to VELOCITY.</div>
+      <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+// VEHICLE DATA
+const cars = {
+  apex: {
+    name: "APEX GT",
+    category: "PERFORMANCE / SUPERCAR",
+    image: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=85",
+    speed: "330 KM/H",
+    power: "640 HP",
+    price: "PKR 8.5 Cr",
+    description: "A performance-focused concept machine combining sculpted aerodynamics, responsive engineering and an unmistakable road presence."
+  },
+  monarch: {
+    name: "MONARCH S",
+    category: "LUXURY / EXECUTIVE",
+    image: "https://images.unsplash.com/photo-1563720223185-11003d516935?auto=format&fit=crop&w=1200&q=85",
+    speed: "280 KM/H",
+    power: "520 HP",
+    price: "PKR 5.2 Cr",
+    description: "A refined executive concept designed around comfort, craftsmanship and effortless grand touring."
+  },
+  eon: {
+    name: "EON X",
+    category: "ELECTRIC / INNOVATION",
+    image: "https://images.unsplash.com/photo-1560958089-b8a1929cea89?auto=format&fit=crop&w=1200&q=85",
+    speed: "250 KM/H",
+    power: "780 HP",
+    price: "PKR 6.8 Cr",
+    description: "A futuristic electric concept with instant response, modern design language and an innovative driving experience."
+  },
+  vortex: {
+    name: "VORTEX R",
+    category: "PERFORMANCE / LIMITED EDITION",
+    image: "https://images.unsplash.com/photo-1544829099-b9a0c07fad1a?auto=format&fit=crop&w=1200&q=85",
+    speed: "350 KM/H",
+    power: "820 HP",
+    price: "PKR 12 Cr",
+    description: "An exclusive performance concept created for those who appreciate bold engineering and distinctive design."
+  },
+  aurum: {
+    name: "AURUM LX",
+    category: "LUXURY / GRAND TOURING",
+    image: "https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=1200&q=85",
+    speed: "270 KM/H",
+    power: "490 HP",
+    price: "PKR 7.1 Cr",
+    description: "A sophisticated grand touring concept balancing elegance, technology and everyday comfort."
+  },
+  nova: {
+    name: "NOVA E",
+    category: "ELECTRIC / PERFORMANCE",
+    image: "https://images.unsplash.com/photo-1593941707882-a5bba14938c7?auto=format&fit=crop&w=1200&q=85",
+    speed: "240 KM/H",
+    power: "600 HP",
+    price: "PKR 4.9 Cr",
+    description: "A modern electric concept that brings clean design and forward-thinking mobility into one striking package."
+  }
+};
+
+// TOAST
+function showToast(message) {
+  document.getElementById("toastMessage").textContent = message;
+  bootstrap.Toast.getOrCreateInstance(document.getElementById("siteToast")).show();
+}
+
+// FILTERS + SEARCH
+let activeFilter = "all";
+const filterButtons = document.querySelectorAll(".filter-btn");
+const searchInput = document.getElementById("carSearch");
+const carItems = document.querySelectorAll(".car-item");
+
+function filterCars() {
+  const query = searchInput.value.toLowerCase();
+  let visible = 0;
+
+  carItems.forEach(item => {
+    const category = item.dataset.category;
+    const name = item.dataset.name.toLowerCase();
+    const matchesCategory = activeFilter === "all" || category === activeFilter;
+    const matchesSearch = name.includes(query);
+    const show = matchesCategory && matchesSearch;
+
+    item.classList.toggle("d-none", !show);
+    if (show) visible++;
+  });
+
+  document.getElementById("carCount").textContent = `${visible} VEHICLES`;
+  document.getElementById("noResults").classList.toggle("d-none", visible !== 0);
+}
+
+filterButtons.forEach(button => {
+  button.addEventListener("click", () => {
+    filterButtons.forEach(btn => btn.classList.remove("active"));
+    button.classList.add("active");
+    activeFilter = button.dataset.filter;
+    filterCars();
+  });
+});
+
+searchInput.addEventListener("input", filterCars);
+
+// CAR DETAILS
+document.querySelectorAll(".details-btn").forEach(button => {
+  button.addEventListener("click", () => {
+    const car = cars[button.dataset.car];
+    if (!car) return;
+
+    document.getElementById("modalTitle").textContent = car.name;
+    document.getElementById("modalName").textContent = car.name;
+    document.getElementById("modalCategory").textContent = car.category;
+    document.getElementById("modalImage").src = car.image;
+    document.getElementById("modalDescription").textContent = car.description;
+    document.getElementById("modalSpeed").textContent = car.speed;
+    document.getElementById("modalPower").textContent = car.power;
+    document.getElementById("modalPrice").textContent = car.price;
+
+    bootstrap.Modal.getOrCreateInstance(document.getElementById("carModal")).show();
+  });
+});
+
+// WISHLIST
+document.querySelectorAll(".wishlist").forEach(button => {
+  button.addEventListener("click", () => {
+    button.classList.toggle("active");
+    const icon = button.querySelector("i");
+    const active = button.classList.contains("active");
+
+    icon.className = active ? "bi bi-heart-fill" : "bi bi-heart";
+    showToast(active ? "Added to your wishlist." : "Removed from your wishlist.");
+  });
+});
+
+// 3D CARD TILT
+if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+  document.querySelectorAll(".car-card").forEach(card => {
+    card.addEventListener("mousemove", event => {
+      const rect = card.getBoundingClientRect();
+      const x = event.clientX - rect.left;
+      const y = event.clientY - rect.top;
+      const rotateY = ((x / rect.width) - .5) * 9;
+      const rotateX = ((.5 - y / rect.height)) * 7;
+
+      card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+    });
+
+    card.addEventListener("mouseleave", () => {
+      card.style.transform = "perspective(900px) rotateX(0) rotateY(0)";
+    });
+  });
+}
+
+// SCROLL REVEAL
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+// ANIMATED COUNTERS
+const counterObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+
+    const counter = entry.target;
+    const target = Number(counter.dataset.target);
+    const duration = 1400;
+    const start = performance.now();
+
+    function update(now) {
+      const progress = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      counter.textContent = Math.floor(eased * target) + (target === 100 ? "%" : "+");
+
+      if (progress < 1) requestAnimationFrame(update);
+    }
+
+    requestAnimationFrame(update);
+    counterObserver.unobserve(counter);
+  });
+}, { threshold: 0.6 });
+
+document.querySelectorAll(".counter").forEach(el => counterObserver.observe(el));
+
+// CURSOR GLOW
+const glow = document.getElementById("cursorGlow");
+
+window.addEventListener("mousemove", event => {
+  glow.style.left = event.clientX + "px";
+  glow.style.top = event.clientY + "px";
+});
+
+// BOOKING FORM DEMO
+document.getElementById("bookingForm").addEventListener("submit", event => {
+  event.preventDefault();
+
+  if (!event.target.checkValidity()) {
+    event.target.reportValidity();
+    return;
+  }
+
+  showToast("Your demo request has been submitted!");
+  event.target.reset();
+});
+
+// NAVBAR CLOSE ON MOBILE
+document.querySelectorAll(".navbar .nav-link").forEach(link => {
+  link.addEventListener("click", () => {
+    const nav = document.getElementById("mainNav");
+    if (nav.classList.contains("show")) {
+      bootstrap.Collapse.getOrCreateInstance(nav).hide();
+    }
+  });
+});
+
+// WELCOME
+window.addEventListener("load", () => {
+  setTimeout(() => showToast("Welcome to VELOCITY — Drive the Future."), 900);
+});
+</script>
+
+</body>
+</html>
